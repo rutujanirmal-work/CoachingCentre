@@ -9,7 +9,7 @@ const CONTACT_ICONS = { phone: LuPhone, mail: LuMail, map: LuMapPin }
 const YEAR = new Date().getFullYear()
 
 function V1Footer() {
-  const { about, columns, contactTitle, contact, batch, rights, tagline, top } = V1_FOOTER
+  const { about, columns, contactTitle, contact, batch, rights, tagline, top, credit } = V1_FOOTER
 
   return (
     <footer className="relative overflow-hidden bg-night-950 px-5 pt-16 text-night-100 sm:px-8 lg:pt-20">
@@ -94,11 +94,24 @@ function V1Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 py-6 text-[12.5px] text-night-300 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            {rights(YEAR)}
-            <span className="hidden sm:inline"> · </span>
-            <span className="block sm:inline">{tagline}</span>
-          </p>
+          <div className="space-y-1.5">
+            <p>
+              {rights(YEAR)}
+              <span className="hidden sm:inline"> · </span>
+              <span className="block sm:inline">{tagline}</span>
+            </p>
+            <p>
+              {credit.note} {credit.by}{' '}
+              <a
+                href={credit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-night-100 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
+              >
+                {credit.name}
+              </a>
+            </p>
+          </div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

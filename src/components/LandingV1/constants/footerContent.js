@@ -34,6 +34,7 @@ export const V1_FOOTER = {
   rights: (year) => `© ${year} ${BRAND.name}. All rights reserved.`,
   tagline: `${COURSE.name} program · Pune & online`,
   top: 'Back to top',
+  credit: { note: 'Demo website.', by: 'Website by', name: 'Auto Appy', href: 'https://autoappy.com/' },
 }
 
 export const V1_FLOAT = {
